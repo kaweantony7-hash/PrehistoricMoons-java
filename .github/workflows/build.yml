@@ -6,6 +6,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extrair o zip
+        run: unzip -o "$(ls PrehistoricMoons_Java*.zip | sort -V | tail -1)" -d mod
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,7 +16,8 @@ jobs:
         with:
           gradle-version: '9.5.1'
       - run: gradle build --stacktrace
+        working-directory: mod
       - uses: actions/upload-artifact@v4
         with:
           name: mod
-          path: build/libs/*.jar
+          path: mod/build/libs/*.jar
